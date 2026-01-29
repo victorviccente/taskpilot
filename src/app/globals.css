@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  /* Slate 50 */
+  --foreground: #0f172a;
+  /* Slate 900 */
+  --accent: #2563eb;
+  /* Royal Blue Corporate */
+  --accent-foreground: #ffffff;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  /* Slate 200 */
+  --muted: #64748b;
+  /* Slate 500 */
+  --ring: #3b82f6;
+  --radius: 0.5rem;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --radius-xl: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased tracking-tight;
+    font-family: var(--font-geist-sans), sans-serif;
+  }
+
+  ::selection {
+    background-color: #bfdbfe;
+    color: #1e3a8a;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    @apply px-5 py-2.5 font-semibold transition-all hover:bg-blue-700 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none rounded-lg shadow-sm flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    @apply px-5 py-2.5 font-medium transition-all hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] disabled:opacity-50 rounded-lg shadow-xs flex items-center justify-center gap-2;
+  }
+
+  .input-base {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    @apply px-4 py-2.5 outline-none transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 placeholder:text-slate-400 rounded-lg shadow-xs;
+  }
+
+  .card-task {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    @apply p-4 transition-all hover:shadow-md hover:border-blue-100 rounded-xl;
+  }
+
+  .badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
 }

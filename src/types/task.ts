@@ -1,0 +1,11 @@
+export type TaskStatus = 'todo' | 'done';
+
+export interface Task {
+    id: string;
+    title: string;
+    description?: string;
+    status: TaskStatus;
+    createdAt: number;
+}
+
+export type FilterStatus = 'all' | 'todo' | 'done';
